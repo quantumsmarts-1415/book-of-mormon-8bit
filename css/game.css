@@ -1,0 +1,160 @@
+html, body {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: #0c0a10;
+  color: #f3ead7;
+  font-family: sans-serif;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#stage {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  padding:
+    env(safe-area-inset-top)
+    env(safe-area-inset-right)
+    env(safe-area-inset-bottom)
+    env(safe-area-inset-left);
+}
+
+canvas {
+  position: absolute;
+  background: #000;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  touch-action: none;
+}
+
+#rotate {
+  display: none;
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  top: calc(env(safe-area-inset-top) + 8px);
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(12, 10, 16, 0.72);
+  color: #e2b656;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  pointer-events: none;
+}
+
+body.portrait.side #rotate { display: block; }
+
+#touch[hidden] { display: none !important; }
+
+#touch {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  padding:
+    env(safe-area-inset-top)
+    env(safe-area-inset-right)
+    env(safe-area-inset-bottom)
+    env(safe-area-inset-left);
+}
+
+#touch button,
+#hud button,
+#gate {
+  pointer-events: auto;
+  touch-action: none;
+  border: 3px solid rgba(226, 182, 86, 0.9);
+  background: rgba(20, 15, 28, 0.5);
+  color: #f3ead7;
+  font-family: sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  border-radius: 12px;
+  padding: 0;
+  margin: 0;
+}
+
+#touch button {
+  position: absolute;
+  width: 68px;
+  height: 68px;
+  font-size: 18px;
+}
+
+#touch button[hidden] { display: none !important; }
+
+#touch .up { left: 86px; bottom: 156px; }
+#touch .left { left: 12px; bottom: 82px; }
+#touch .right { left: 160px; bottom: 82px; }
+#touch .down { left: 86px; bottom: 8px; }
+
+#touch .jump { right: 16px; bottom: 18px; width: 84px; height: 84px; font-size: 22px; }
+#touch .action { right: 112px; bottom: 28px; }
+#touch .atk { right: 16px; bottom: 168px; width: 92px; }
+#touch .special { right: 116px; bottom: 118px; width: 76px; }
+#touch .wait { right: 16px; bottom: 116px; width: 108px; height: 52px; font-size: 14px; }
+#touch .end { right: 16px; bottom: 56px; width: 108px; height: 52px; font-size: 14px; }
+#touch .cancel { right: 132px; bottom: 56px; width: 108px; height: 52px; font-size: 14px; }
+#touch .undo { right: 16px; bottom: 18px; width: 108px; height: 56px; font-size: 14px; }
+#touch .reset { right: 132px; bottom: 18px; width: 108px; height: 56px; font-size: 14px; }
+
+#touch button:active,
+#hud button:active {
+  background: rgba(226, 182, 86, 0.45);
+}
+
+#hud {
+  position: absolute;
+  z-index: 4;
+  top: calc(env(safe-area-inset-top) + 8px);
+  right: calc(env(safe-area-inset-right) + 8px);
+  display: flex;
+  gap: 8px;
+}
+
+#hud button {
+  min-width: 52px;
+  height: 40px;
+  padding: 0 8px;
+  font-size: 12px;
+}
+
+#hud button[hidden] { display: none !important; }
+
+#gate {
+  position: fixed;
+  inset: 0;
+  z-index: 8;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: transparent;
+}
+
+#gate[hidden] { display: none !important; }
+
+@media (orientation: portrait) {
+  body[data-profile="tactics"] #touch .atk,
+  body[data-profile="tactics"] #touch .wait,
+  body[data-profile="tactics"] #touch .end,
+  body[data-profile="tactics"] #touch .cancel {
+    height: 58px;
+  }
+
+  body[data-profile="tactics"] #touch .wait { left: 12px; right: auto; bottom: 78px; width: calc(50% - 24px); }
+  body[data-profile="tactics"] #touch .end { left: 12px; right: auto; bottom: 12px; width: calc(50% - 24px); }
+  body[data-profile="tactics"] #touch .cancel { right: 12px; bottom: 12px; width: calc(50% - 24px); }
+  body[data-profile="tactics"] #touch .atk { left: auto; right: 12px; bottom: 78px; width: calc(50% - 24px); }
+}
